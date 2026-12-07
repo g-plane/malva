@@ -23,9 +23,13 @@ impl<'a, 's> Ctx<'a, 's> {
     ) -> impl Iterator<Item = &Comment<'s>> + Clone {
         debug_assert!(start <= end);
 
-        self.comments
+        // comments are in source order and don't overlap, so the ones in the range are contiguous
+        let first = self
+            .comments
+            .partition_point(|comment| comment.span.start < start);
+        self.comments[first..]
             .iter()
-            .filter(move |comment| comment.span.start >= start && comment.span.end <= end)
+            .take_while(move |comment| comment.span.end <= end)
     }
 
     pub(crate) fn start_spaced_comments(
