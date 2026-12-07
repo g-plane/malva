@@ -1,4 +1,4 @@
-use std::{cmp::Ordering, iter, ops::ControlFlow};
+use std::iter;
 
 /// `LineBounds` is used to compute line distance.
 /// This is for internal use only.
@@ -28,14 +28,7 @@ impl LineBounds {
     }
 
     fn get_line_at(&self, pos: usize) -> usize {
-        let (ControlFlow::Break(line) | ControlFlow::Continue(line)) =
-            self.0
-                .iter()
-                .try_fold(0, |i, offset| match pos.cmp(offset) {
-                    Ordering::Less => ControlFlow::Break(i),
-                    Ordering::Equal => ControlFlow::Continue(i),
-                    Ordering::Greater => ControlFlow::Continue(i + 1),
-                });
-        line
+        // offsets are sorted, so do a binary search
+        self.0.partition_point(|offset| *offset < pos)
     }
 }
