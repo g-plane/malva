@@ -12,7 +12,7 @@ publish = false
 crate-type = ["rlib", "cdylib"]
 
 [dependencies]
-dprint-core = { version = "0.68", default-features = false, features = [
+dprint-core = { version = "0.80", default-features = false, features = [
     "wasm",
 ] }
 malva = { path = "../malva", features = ["config_serde"] }

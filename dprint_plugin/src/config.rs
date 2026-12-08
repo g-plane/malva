@@ -349,6 +349,7 @@ pub(crate) fn resolve_config(
         file_matching: FileMatchingInfo {
             file_extensions: vec!["css".into(), "scss".into(), "sass".into(), "less".into()],
             file_names: vec![],
+            additive: false,
         },
     }
 }

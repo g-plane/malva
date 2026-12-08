@@ -4,7 +4,7 @@ use dprint_core::{
     plugins::{
         CheckConfigUpdatesMessage, ConfigChange, FormatError, FormatResult, PluginInfo,
         PluginResolveConfigurationResult, SyncFormatRequest, SyncHostFormatRequest,
-        SyncPluginHandler,
+        SyncPluginHandler, format_file_bytes_as_text, is_same_text,
     },
 };
 use malva::{config::FormatOptions, detect_syntax, format_text};
@@ -25,6 +25,8 @@ impl SyncPluginHandler<FormatOptions> for MalvaPluginHandler {
                 "https://plugins.dprint.dev/g-plane/malva/v{version}/schema.json",
             ),
             update_url: Some("https://plugins.dprint.dev/g-plane/malva/latest.json".into()),
+            supports_range_formatting: false,
+            skip_stable_format: false,
         }
     }
 
@@ -59,13 +61,11 @@ impl SyncPluginHandler<FormatOptions> for MalvaPluginHandler {
             )
             .into());
         };
-        format_text(
-            std::str::from_utf8(&request.file_bytes).map_err(FormatError::new)?,
-            syntax,
-            request.config,
-        )
-        .map(|s| Some(s.into_bytes()))
-        .map_err(FormatError::new)
+        format_file_bytes_as_text(request.file_bytes, request.range, |source, _| {
+            format_text(&source, syntax, request.config)
+                .map(|formatted| (!is_same_text(&formatted, &*source)).then_some(formatted))
+                .map_err(FormatError::new)
+        })
     }
 }
 
