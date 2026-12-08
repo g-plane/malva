@@ -59,6 +59,8 @@ pub fn format_text(input: &str, syntax: Syntax, options: &FormatOptions) -> Resu
 
 /// Print the given stylesheet AST.
 /// You may use this when you already have the parsed AST.
+///
+/// `comments` must be in source order, as the parser collects them.
 pub fn print_stylesheet<'a, 's>(
     stylesheet: &'a Stylesheet<'s>,
     comments: &'a [Comment<'s>],
@@ -68,6 +70,11 @@ pub fn print_stylesheet<'a, 's>(
     options: &'a FormatOptions,
 ) -> String {
     use tiny_pretty::{IndentKind, PrintOptions};
+
+    debug_assert!(
+        comments.is_sorted_by_key(|comment| comment.span.start),
+        "comments must be in source order"
+    );
 
     let ctx = Ctx {
         source,
