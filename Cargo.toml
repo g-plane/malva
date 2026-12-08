@@ -1,8 +1,8 @@
 [workspace]
 members = ["dprint_plugin", "malva", "standalone_wasm"]
-resolver = "2"
+resolver = "3"
 
 [profile.release]
 lto = true
-opt-level = "s"
+opt-level = 3
 strip = "debuginfo"
