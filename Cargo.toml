@@ -1,5 +1,5 @@
 [workspace]
-members = ["dprint_plugin", "malva", "standalone_wasm"]
+members = ["dprint_plugin", "malva"]
 resolver = "3"
 
 [profile.release]
