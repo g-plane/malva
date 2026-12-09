@@ -12,8 +12,6 @@ Default value is `null`.
 
 ## Example for `null`
 
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA3PITq1MK0rMTS1WSMvPV6jmUlBIK8rPVaiuBbJMDVQhDEMDCKsWABlFCDAvAAAA&config=H4sIAAAAAAAAA6uuBQBDv6ajAgAAAA%3D%3D&syntax=css)
-
 ```css
 @keyframes foo {
   from {}
@@ -24,8 +22,6 @@ Default value is `null`.
 
 ## Example for `"keyword"`
 
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA3PITq1MK0rMTS1WSMvPV6jmUlBIK8rPVaiuBbJMDVQhDEMDCKsWABlFCDAvAAAA&config=H4sIAAAAAAAAA6vmUlBQyk6tTCtKzE0NTs1JTS7JL%2FLLL0ksyczPU7ICy5XnF6UocdUCACuoVucrAAAA&syntax=css)
-
 ```css
 @keyframes foo {
   from {}
@@ -35,8 +31,6 @@ Default value is `null`.
 ```
 
 ## Example for `"percentage"`
-
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA3PITq1MK0rMTS1WSMvPV6jmUlBIK8rPVaiuBbJMDVQhDEMDCKsWABlFCDAvAAAA&config=H4sIAAAAAAAAA6vmUlBQyk6tTCtKzE0NTs1JTS7JL%2FLLL0ksyczPU7JSUCpILUpOzStJTE9V4qoFAIT8kDouAAAA&syntax=css)
 
 ```css
 @keyframes foo {

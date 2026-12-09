@@ -33,8 +33,6 @@ Default value is `null`.
 
 ## Example for `"alphabetical"`
 
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA0vJLFOo5lJQKM9MKcmwUjCwBrIzUjPTM0qgnJTM4oKcxEorhbSc1AprrloAWvsmnjEAAAA%3D&config=H4sIAAAAAAAAA6vmUlBQSklNzkksSizJzM%2FzL0pJLVKyUlBKzCnISExKLclMTsxR4qoFAOBP0aAoAAAA&syntax=scss)
-
 ```css
 div {
   display: flex;
@@ -45,8 +43,6 @@ div {
 
 ## Example for `"smacss"`
 
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA0vJLFOo5lJQKM9MKcmwUjCwBrIzUjPTM0qgnJTM4oKcxEorhbSc1AprrloAWvsmnjEAAAA%3D&config=H4sIAAAAAAAAA6vmUlBQSklNzkksSizJzM%2FzL0pJLVKyUlAqzk1MLi5W4qoFAGowk7AiAAAA&syntax=scss)
-
 ```css
 div {
   display: flex;
@@ -56,8 +52,6 @@ div {
 ```
 
 ## Example for `"concentric"`
-
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA0vJLFOo5lJQKM9MKcmwUjCwBrIzUjPTM0qgnJTM4oKcxEorhbSc1AprrloAWvsmnjEAAAA%3D&config=H4sIAAAAAAAAA6vmUlBQSklNzkksSizJzM%2FzL0pJLVKyUlBKzs9LTs0rKcpMVuKqBQA32QzHJgAAAA%3D%3D&syntax=scss)
 
 ```css
 div {

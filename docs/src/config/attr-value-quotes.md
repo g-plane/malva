@@ -11,15 +11,11 @@ Default value is `"always"`.
 
 ## Example for `"always"`
 
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA4vOTq20LUvMKU2NVaiu5QIAJVipng8AAAA%3D&config=H4sIAAAAAAAAA6vmUlBQSiwpKQpLzClNDSzNL0ktVrICCuWUJ1YWK3HVAgAOImZZIQAAAA%3D%3D&syntax=css)
-
 ```css
 [key="value"] {}
 ```
 
 ## Example for `"ignore"`
-
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA4vOTq20LUvMKU2NVaiu5QIAJVipng8AAAA%3D&config=H4sIAAAAAAAAA6vmUlBQSiwpKQpLzClNDSzNL0ktVrJSUMpMz8svSlXiqgUAfx06dSEAAAA%3D&syntax=css)
 
 ```css
 [key=value] {}

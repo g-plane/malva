@@ -11,8 +11,6 @@ Default value is `"consistent"`.
 
 ## Example for `"consistent"`
 
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAAzXKOwqAMBBF0d5VPKx1A1rZaZNCVzDKBAaSDCRREHHvip%2FucrieJOAoAKsh15a8uL3BEDLH6lZg1Fmzvl327DbOshAMr1x%2B2kUhB6Mb%2FWLEz2vCRCF99DxvplvrxFFsW5wXJiQNK4AAAAA%3D&config=H4sIAAAAAAAAA6vmUlBQSsvPK3FLzM3MqfRLzE0tVrJSUErOzyvOLC5JzStR4qoFAIoPP9glAAAA&syntax=css)
-
 ```css
 main {
   font-family:
@@ -27,8 +25,6 @@ main {
 ```
 
 ## Example for `"wrap"`
-
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAAzXKOwqAMBBF0d5VPKx1A1rZaZNCVzDKBAaSDCRREHHvip%2FucrieJOAoAKsh15a8uL3BEDLH6lZg1Fmzvl327DbOshAMr1x%2B2kUhB6Mb%2FWLEz2vCRCF99DxvplvrxFFsW5wXJiQNK4AAAAA%3D&config=H4sIAAAAAAAAA6vmUlBQSsvPK3FLzM3MqfRLzE0tVrJSUCovSixQ4qoFALVe9sQfAAAA&syntax=css)
 
 ```css
 main {

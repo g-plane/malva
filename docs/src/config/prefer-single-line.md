@@ -30,8 +30,6 @@ a {
 
 ## Example for `false`
 
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA0tUqOZSUEjOz8kvslIoSk%2FSAPIUFAx0oJSCAZChac1VywUAA9K0WikAAAA%3D&config=H4sIAAAAAAAAA6vmUlBQKihKTUstCs7MS89J9cnMS1WyUkhLzClO5aoFAEOBhgUfAAAA&syntax=css)
-
 ```css
 a {
   color: rgb(
@@ -43,8 +41,6 @@ a {
 ```
 
 ## Example for `true`
-
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA0tUqOZSUEjOz8kvslIoSk%2FSAPIUFAx0oJSCAZChac1VywUAA9K0WikAAAA%3D&config=H4sIAAAAAAAAA6vmUlBQKihKTUstCs7MS89J9cnMS1WyUigpKk3lqgUAfjpc%2BR4AAAA%3D&syntax=css)
 
 ```css
 a {

@@ -19,8 +19,6 @@ Default value value is `null` which means always break into multiple lines. The 
 
 ## Example for `null`
 
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA0tUqOZSUNDXUkjOz81NzStR0NLnquXiSgQLl2emlGRYKRhYc9UCAMWBkeUoAAAA&config=H4sIAAAAAAAAA6vmUlBQKs7MS89J9cnMS3XKyU%2FODskoSi3OyM9JUbJSyCvNyeGqBQBUWHQkJgAAAA%3D%3D&syntax=css)
-
 ```css
 a {
   /* comment */
@@ -32,8 +30,6 @@ a {
 ```
 
 ## Example for `1`
-
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA0tUqOZSUNDXUkjOz81NzStR0NLnquXiSgQLl2emlGRYKRhYYxNSUMhIzUzPKIHIAwD%2FjJ20SAAAAA%3D%3D&config=H4sIAAAAAAAAA6vmUlBQKs7MS89J9cnMS3XKyU%2FODskoSi3OyM9JUbJSMOSqBQD%2F4H9jIwAAAA%3D%3D&syntax=css)
 
 ```css
 a { /* comment */ }
@@ -47,8 +43,6 @@ a {
 ```
 
 ## Example for `2`
-
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA0tUqOZSUNDXUkjOz81NzStR0NLnquXiSgQLl2emlGRYKRhYYxNSUMhIzUzPKIHIAwD%2FjJ20SAAAAA%3D%3D&config=H4sIAAAAAAAAA6vmUlBQKs7MS89J9cnMS3XKyU%2FODskoSi3OyM9JUbJSMOKqBQCmXjlhIwAAAA%3D%3D&syntax=css)
 
 ```css
 a { /* comment */ }

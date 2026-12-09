@@ -40,8 +40,6 @@ There're comments inside selector. Some formatters will fail to format it, but M
 button.disabled /*please use pseudo class as possible*/, button:disabled {}
 ```
 
-[Try this on playground.](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA0sqLSnJz9NLySxOTMpJTdHXKshJTSxOVSgF4oLi1NKUfIXknMTiYoXEYoWC%2FOLiTKAqLX2dJLA2K5g2hepaAIB7SA1JAAAA&config=H4sIAAAAAAAAA6uuBQBDv6ajAgAAAA%3D%3D&syntax=css)
-
 Also, thanks to the [Raffia](https://github.com/g-plane/raffia) parser,
 Malva supports cutting edge CSS syntaxes like `@container`.
 
@@ -53,7 +51,7 @@ Malva supports indentation-based Sass, not just SCSS.
 
 ### Try It Online
 
-If you just want a quick try, you can try with the [online playground](https://malva-play.vercel.app/).
+If you just want a quick try, you can try with the [dprint playground](https://dprint.dev/playground#plugin/malva).
 
 ### dprint
 

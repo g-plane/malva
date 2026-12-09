@@ -6,8 +6,6 @@ Default value is `80`.
 
 ## Example for `80`
 
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA0tUqOZSUEjLzyuxUijNKSlK1E3Oz0tJzStOTVEozk3MydFNTiwoVjDUM0rNVVByyyxKVAhOzCtW0lEoBlK6xalFmWnWXLUA21q5SEcAAAA%3D&config=H4sIAAAAAAAAA6vmUlBQKijKzCsJz0wpyVCyUrAw4KoFADCfR78WAAAA&syntax=css)
-
 ```css
 a {
   font: ultra-condensed small-caps 1.2em "Fira Sans", sans-serif;
@@ -15,8 +13,6 @@ a {
 ```
 
 ## Example for `40`
-
-[Playground](https://malva-play.vercel.app/?code=H4sIAAAAAAAAA0tUqOZSUEjLzyuxUijNKSlK1E3Oz0tJzStOTVEozk3MydFNTiwoVjDUM0rNVVByyyxKVAhOzCtW0lEoBlK6xalFmWnWXLUA21q5SEcAAAA%3D&config=H4sIAAAAAAAAA6vmUlBQKijKzCsJz0wpyVCyUjAx4KoFAIggkfUWAAAA&syntax=css)
 
 ```css
 a {
