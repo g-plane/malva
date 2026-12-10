@@ -221,6 +221,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for ComponentValue<'s> {
             }
             ComponentValue::SassUnaryExpression(sass_unary_expr) => sass_unary_expr.doc(ctx, state),
             ComponentValue::SassVariable(sass_variable) => sass_variable.doc(ctx, state),
+            ComponentValue::Syntax(syntax) => syntax.doc(ctx, state),
             ComponentValue::TokenWithSpan(token_with_span) => token_with_span.doc(ctx, state),
             ComponentValue::UnicodeRange(unicode_range) => unicode_range.doc(ctx, state),
             ComponentValue::Url(url) => url.doc(ctx, state),

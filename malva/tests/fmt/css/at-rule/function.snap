@@ -1,0 +1,33 @@
+---
+source: malva/tests/fmt.rs
+---
+@function --transparent(--color, --alpha) {}
+@function --transparent(--color <color>, --alpha <number>) {}
+@function --transparent(--color <color>, --alpha <number>) returns <color> {}
+@function --transparent(
+  --color <color>,
+  --alpha type(<number> | <percentage>)
+) returns <color> {}
+@function --transparent(
+  --color <color>,
+  --alpha <number>: 0.8
+) returns <color> {}
+@function --max-plus-x(--list <length>#, --x <length>) {}
+@function --inner( /**/) returns <number> {}
+@function --x(--arg:) {}
+@function --x(--arg: a) {}
+@function --x(--arg a) {}
+@function --x(--arg type) {}
+@function --f(--a type(*), --b type("")) {}
+@function --f(--a <transform-list>) {}
+
+@function --f(
+  /* 1 */ --a /* 2 */ <number> /* 3 */: /* 4 */ 0.1 /* 5 */,
+  /* 6 */ --b /* 7 */ <number> /* 8 */: /* 9 */ 0.2 /* 10 */
+) /* 11 */ returns /* 12 */ <number> {}
+@function --f(
+  /* 1 */ --a /* 2 */ <number> /* 3 */,
+  /* 4 */ --b /* 5 */: /* 6 */ 0.2 /* 7 */,
+  /* 8 */ --c /* 9 */: /* 10 */
+) {}
+@function --f(--a type(/* 1 */ <color> /* 2 */ | /* 3 */ <number> /* 4 */)) {}

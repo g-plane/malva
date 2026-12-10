@@ -9,6 +9,7 @@ mod custom_media;
 mod custom_selector;
 mod document;
 mod font_feature_values;
+mod function;
 mod import;
 mod keyframes;
 mod layer;
@@ -52,6 +53,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for AtRule<'s> {
 impl<'a, 's: 'a> DocGen<'a, 's> for AtRulePrelude<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
         match self {
+            AtRulePrelude::Apply(apply) => apply.doc(ctx, state),
             AtRulePrelude::Media(media) => media.doc(ctx, state),
             AtRulePrelude::Charset(charset) => Doc::text(charset.raw),
             AtRulePrelude::ColorProfile(color_profile) => color_profile.doc(ctx, state),
@@ -66,11 +68,13 @@ impl<'a, 's: 'a> DocGen<'a, 's> for AtRulePrelude<'s> {
             AtRulePrelude::FontPaletteValues(font_palette_values) => {
                 font_palette_values.doc(ctx, state)
             }
+            AtRulePrelude::Function(function_signature) => function_signature.doc(ctx, state),
             AtRulePrelude::Import(import) => import.doc(ctx, state),
             AtRulePrelude::Keyframes(keyframes) => keyframes.doc(ctx, state),
             AtRulePrelude::Layer(layer) => layer.doc(ctx, state),
             AtRulePrelude::LessImport(less_import) => less_import.doc(ctx, state),
             AtRulePrelude::LessPlugin(less_plugin) => less_plugin.doc(ctx, state),
+            AtRulePrelude::Mixin(mixin) => mixin.doc(ctx, state),
             AtRulePrelude::Namespace(namespace) => namespace.doc(ctx, state),
             AtRulePrelude::Nest(nest) => nest.doc(ctx, state).group().nest(ctx.indent_width),
             AtRulePrelude::Page(page) => page.doc(ctx, state),

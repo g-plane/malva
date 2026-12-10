@@ -1,0 +1,4 @@
+@apply --a;
+@apply --a {}
+@apply --a();
+@apply --a(0.1) {}

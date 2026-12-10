@@ -1,0 +1,6 @@
+---
+source: malva/tests/fmt.rs
+---
+@mixin --m {}
+@mixin --m() {}
+@mixin --m(--arg:) {}

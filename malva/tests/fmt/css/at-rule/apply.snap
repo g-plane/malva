@@ -1,0 +1,7 @@
+---
+source: malva/tests/fmt.rs
+---
+@apply --a;
+@apply --a {}
+@apply --a();
+@apply --a(0.1) {}
