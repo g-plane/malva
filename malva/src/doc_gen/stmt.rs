@@ -658,14 +658,10 @@ impl<'a, 's: 'a> SingleStmtFormatter<'a, 's> {
                 rest.is_empty() || rest.starts_with(|c: char| c.is_ascii_whitespace())
             })
         {
-            if let Some(source) = ctx.source {
-                docs.extend(itertools::intersperse(
-                    source[span.start..span.end].lines().map(Doc::text),
-                    Doc::empty_line(),
-                ));
-            } else {
-                docs.push(self.stmt.doc(ctx, state));
-            }
+            docs.extend(itertools::intersperse(
+                ctx.source[span.start..span.end].lines().map(Doc::text),
+                Doc::empty_line(),
+            ));
         } else {
             docs.push(self.stmt.doc(ctx, state));
         }

@@ -20,20 +20,16 @@ where
     let linebreak = match state.selector_override {
         SelectorOverride::Unset => ctx.options.block_selector_linebreak.clone(),
         SelectorOverride::Ignore => {
-            if let Some(source) = ctx.source {
-                let first = selectors[0].span();
-                let raw = &source[first.start
-                    ..selectors
-                        .last()
-                        .map(|last| last.span())
-                        .unwrap_or(first)
-                        .end];
-                return Doc::list(
-                    itertools::intersperse(raw.lines().map(Doc::text), Doc::empty_line()).collect(),
-                );
-            } else {
-                ctx.options.block_selector_linebreak.clone()
-            }
+            let first = selectors[0].span();
+            let raw = &ctx.source[first.start
+                ..selectors
+                    .last()
+                    .map(|last| last.span())
+                    .unwrap_or(first)
+                    .end];
+            return Doc::list(
+                itertools::intersperse(raw.lines().map(Doc::text), Doc::empty_line()).collect(),
+            );
         }
         SelectorOverride::Always => BlockSelectorLineBreak::Always,
         SelectorOverride::Consistent => BlockSelectorLineBreak::Consistent,

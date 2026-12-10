@@ -11,14 +11,15 @@ mod state;
 use crate::{config::FormatOptions, ctx::Ctx, doc_gen::DocGen, state::State};
 pub use crate::{error::Error, line_bounds::LineBounds};
 pub use raffia::Syntax;
-use raffia::{ParserBuilder, ParserOptions, ast::Stylesheet, token::Comment};
+use raffia::{ParserBuilder, ParserOptions, ast::Stylesheet};
 use std::path::Path;
+use tiny_pretty::{IndentKind, PrintOptions};
 
 /// Format the given source code.
-pub fn format_text(input: &str, syntax: Syntax, options: &FormatOptions) -> Result<String, Error> {
-    let line_bounds = LineBounds::new(input);
+pub fn format_text(source: &str, syntax: Syntax, options: &FormatOptions) -> Result<String, Error> {
+    let line_bounds = LineBounds::new(source);
     let mut comments = vec![];
-    let mut parser = ParserBuilder::new(input)
+    let mut parser = ParserBuilder::new(source)
         .syntax(syntax)
         .comments(&mut comments)
         .options(ParserOptions {
@@ -44,43 +45,14 @@ pub fn format_text(input: &str, syntax: Syntax, options: &FormatOptions) -> Resu
                     rest.is_empty() || rest.starts_with(|c: char| c.is_ascii_whitespace())
                 })
     }) {
-        Ok(input.to_owned())
-    } else {
-        Ok(print_stylesheet(
-            &stylesheet,
-            &comments,
-            Some(input),
-            line_bounds,
-            syntax,
-            options,
-        ))
+        return Ok(source.to_owned());
     }
-}
-
-/// Print the given stylesheet AST.
-/// You may use this when you already have the parsed AST.
-///
-/// `comments` must be in source order, as the parser collects them.
-pub fn print_stylesheet<'a, 's>(
-    stylesheet: &'a Stylesheet<'s>,
-    comments: &'a [Comment<'s>],
-    source: Option<&'s str>,
-    line_bounds: LineBounds,
-    syntax: Syntax,
-    options: &'a FormatOptions,
-) -> String {
-    use tiny_pretty::{IndentKind, PrintOptions};
-
-    debug_assert!(
-        comments.is_sorted_by_key(|comment| comment.span.start),
-        "comments must be in source order"
-    );
 
     let ctx = Ctx {
         source,
         syntax,
         options: &options.language,
-        comments,
+        comments: &comments,
         indent_width: options.layout.indent_width,
         line_bounds,
     };
@@ -90,7 +62,7 @@ pub fn print_stylesheet<'a, 's>(
         prev_decl_value_span: None,
     };
     let doc = stylesheet.doc(&ctx, &state);
-    tiny_pretty::print(
+    Ok(tiny_pretty::print(
         &doc,
         &PrintOptions {
             indent_kind: if options.layout.use_tabs {
@@ -102,7 +74,7 @@ pub fn print_stylesheet<'a, 's>(
             width: options.layout.print_width,
             tab_size: options.layout.indent_width,
         },
-    )
+    ))
 }
 
 /// Detect syntax from file extension.

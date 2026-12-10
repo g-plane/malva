@@ -7,7 +7,7 @@ use std::{array, iter::Peekable, mem};
 use tiny_pretty::Doc;
 
 pub(crate) struct Ctx<'a, 's: 'a> {
-    pub source: Option<&'s str>,
+    pub source: &'s str,
     pub syntax: Syntax,
     pub options: &'a LanguageOptions,
     pub comments: &'a [Comment<'s>],
