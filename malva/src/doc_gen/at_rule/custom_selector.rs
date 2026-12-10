@@ -32,7 +32,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for CustomSelectorArgs<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
         helpers::format_parenthesized(
             helpers::SeparatedListFormatter::new(
-                ",",
+                ',',
                 helpers::get_smart_linebreak(
                     self.span.start,
                     &self.args,

@@ -41,7 +41,7 @@ where
     };
 
     SeparatedListFormatter::new(
-        ",",
+        ',',
         match linebreak {
             BlockSelectorLineBreak::Always => Doc::hard_line(),
             BlockSelectorLineBreak::Consistent => {
@@ -77,9 +77,9 @@ pub(super) struct SeparatedListFormatter<'s> {
 }
 
 impl<'s> SeparatedListFormatter<'s> {
-    pub(super) fn new(separator: &'static str, space_after_separator: Doc<'s>) -> Self {
+    pub(super) fn new(separator: char, space_after_separator: Doc<'s>) -> Self {
         Self {
-            separator: Doc::text(separator),
+            separator: Doc::char(separator),
             space_after_separator,
             trailing: false,
         }
@@ -196,7 +196,7 @@ pub(super) fn format_values_list<'a, 's: 'a>(
     state: &State,
 ) -> Doc<'s> {
     if let Some(comma_spans) = comma_spans {
-        let doc = SeparatedListFormatter::new(",", Doc::line_or_space())
+        let doc = SeparatedListFormatter::new(',', Doc::line_or_space())
             .with_trailing()
             .format(values, comma_spans, list_span.start, ctx, state)
             .group();

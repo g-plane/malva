@@ -5,7 +5,7 @@ use tiny_pretty::Doc;
 
 impl<'a, 's: 'a> DocGen<'a, 's> for DocumentPrelude<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
-        helpers::SeparatedListFormatter::new(",", Doc::line_or_space())
+        helpers::SeparatedListFormatter::new(',', Doc::line_or_space())
             .format(
                 &self.matchers,
                 &self.comma_spans,

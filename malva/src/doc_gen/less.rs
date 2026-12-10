@@ -101,7 +101,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for LessConditions<'s> {
         Doc::text("when ")
             .append(
                 helpers::SeparatedListFormatter::new(
-                    ",",
+                    ',',
                     Doc::line_or_space().nest(ctx.indent_width),
                 )
                 .format(
@@ -147,7 +147,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for LessExtend<'s> {
 
 impl<'a, 's: 'a> DocGen<'a, 's> for LessExtendList<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
-        helpers::SeparatedListFormatter::new(",", Doc::space()).format(
+        helpers::SeparatedListFormatter::new(',', Doc::space()).format(
             &self.elements,
             &self.comma_spans,
             self.span.start,
@@ -204,7 +204,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for LessImportOptions<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
         helpers::format_parenthesized(
             helpers::SeparatedListFormatter::new(
-                ",",
+                ',',
                 helpers::get_smart_linebreak(
                     self.span.start,
                     &self.names,
@@ -431,7 +431,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for LessMixinArguments<'s> {
             .append(doc_close_to_paren.clone())
             .append(
                 helpers::SeparatedListFormatter::new(
-                    if self.is_comma_separated { "," } else { ";" },
+                    if self.is_comma_separated { ',' } else { ';' },
                     helpers::get_smart_linebreak(
                         self.span.start,
                         &self.args,
@@ -628,7 +628,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for LessMixinParameters<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
         helpers::format_parenthesized(
             helpers::SeparatedListFormatter::new(
-                if self.is_comma_separated { "," } else { ";" },
+                if self.is_comma_separated { ',' } else { ';' },
                 helpers::get_smart_linebreak(
                     self.span.start,
                     &self.params,
@@ -872,7 +872,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for LessVariableDeclaration<'s> {
                 ctx.get_comments_between(self.colon_span.end, value_span.start),
             ));
             docs.push(
-                helpers::SeparatedListFormatter::new(",", Doc::line_or_space()).format(
+                helpers::SeparatedListFormatter::new(',', Doc::line_or_space()).format(
                     elements,
                     comma_spans,
                     span.start,

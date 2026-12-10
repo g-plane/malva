@@ -17,7 +17,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for LayerName<'s> {
 
 impl<'a, 's: 'a> DocGen<'a, 's> for LayerNames<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
-        helpers::SeparatedListFormatter::new(",", Doc::line_or_space())
+        helpers::SeparatedListFormatter::new(',', Doc::line_or_space())
             .format(&self.names, &self.comma_spans, self.span.start, ctx, state)
             .group()
     }

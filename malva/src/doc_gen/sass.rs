@@ -148,7 +148,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for SassContent<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
         helpers::format_parenthesized(
             helpers::SeparatedListFormatter::new(
-                ",",
+                ',',
                 helpers::get_smart_linebreak(
                     self.span.start,
                     &self.args,
@@ -173,7 +173,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for SassContent<'s> {
 
 impl<'a, 's: 'a> DocGen<'a, 's> for SassEach<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
-        helpers::SeparatedListFormatter::new(",", Doc::line_or_space())
+        helpers::SeparatedListFormatter::new(',', Doc::line_or_space())
             .format(
                 &self.bindings,
                 &self.comma_spans,
@@ -203,7 +203,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for SassEach<'s> {
 impl<'a, 's: 'a> DocGen<'a, 's> for SassExtend<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
         let selectors =
-            helpers::SeparatedListFormatter::new(",", Doc::line_or_space().nest(ctx.indent_width))
+            helpers::SeparatedListFormatter::new(',', Doc::line_or_space().nest(ctx.indent_width))
                 .format(
                     &self.selectors.selectors,
                     &self.selectors.comma_spans,
@@ -348,7 +348,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for SassForwardPrefix<'s> {
 impl<'a, 's: 'a> DocGen<'a, 's> for SassForwardVisibility<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
         self.modifier.doc(ctx, state).append(Doc::space()).append(
-            helpers::SeparatedListFormatter::new(",", Doc::soft_line()).format(
+            helpers::SeparatedListFormatter::new(',', Doc::soft_line()).format(
                 &self.members,
                 &self.comma_spans,
                 self.modifier.span.end,
@@ -428,7 +428,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for SassIfAtRule<'s> {
 
 impl<'a, 's: 'a> DocGen<'a, 's> for SassImportPrelude<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
-        helpers::SeparatedListFormatter::new(",", Doc::line_or_space().nest(ctx.indent_width))
+        helpers::SeparatedListFormatter::new(',', Doc::line_or_space().nest(ctx.indent_width))
             .format(&self.paths, &self.comma_spans, self.span.start, ctx, state)
             .group()
     }
@@ -465,7 +465,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for SassIncludeArgs<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
         helpers::format_parenthesized(
             helpers::SeparatedListFormatter::new(
-                ",",
+                ',',
                 helpers::get_smart_linebreak(
                     self.span.start,
                     &self.args,
@@ -667,7 +667,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for SassMap<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
         helpers::format_parenthesized(
             helpers::SeparatedListFormatter::new(
-                ",",
+                ',',
                 helpers::get_smart_linebreak(
                     self.span.start,
                     &self.items,
@@ -721,7 +721,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for SassModuleConfig<'s> {
             ))
             .append(helpers::format_parenthesized(
                 helpers::SeparatedListFormatter::new(
-                    ",",
+                    ',',
                     helpers::get_smart_linebreak(
                         self.span.start,
                         &self.items,
@@ -854,7 +854,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for SassParameters<'s> {
             .collect::<Vec<_>>();
         helpers::format_parenthesized(
             helpers::SeparatedListFormatter::new(
-                ",",
+                ',',
                 helpers::get_smart_linebreak(
                     self.span.start,
                     &params,
@@ -1002,7 +1002,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for SassVariableDeclaration<'s> {
                     ctx.get_comments_between(self.colon_span.end, value_span.start),
                 ));
                 docs.push(
-                    helpers::SeparatedListFormatter::new(",", Doc::line_or_space())
+                    helpers::SeparatedListFormatter::new(',', Doc::line_or_space())
                         .with_trailing()
                         .format(elements, comma_spans, span.start, ctx, state),
                 );

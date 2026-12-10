@@ -80,7 +80,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for FunctionSignature<'s> {
 
         docs.push(
             helpers::format_parenthesized(
-                helpers::SeparatedListFormatter::new(",", Doc::line_or_space())
+                helpers::SeparatedListFormatter::new(',', Doc::line_or_space())
                     .with_trailing()
                     .format(
                         &self.params,

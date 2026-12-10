@@ -266,7 +266,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for MediaQueryWithType<'s> {
 
 impl<'a, 's: 'a> DocGen<'a, 's> for MediaQueryList<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
-        helpers::SeparatedListFormatter::new(",", Doc::line_or_space())
+        helpers::SeparatedListFormatter::new(',', Doc::line_or_space())
             .format(
                 &self.queries,
                 &self.comma_spans,

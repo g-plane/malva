@@ -266,7 +266,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for CompoundSelector<'s> {
 
 impl<'a, 's: 'a> DocGen<'a, 's> for CompoundSelectorList<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
-        helpers::SeparatedListFormatter::new(",", Doc::space()).format(
+        helpers::SeparatedListFormatter::new(',', Doc::space()).format(
             &self.selectors,
             &self.comma_spans,
             self.span.start,
@@ -438,7 +438,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for PseudoClassSelector<'s> {
                         let doc = selector_list.doc(ctx, state);
                         if force_break { doc } else { doc.group() }
                     } else {
-                        helpers::SeparatedListFormatter::new(",", Doc::space()).format(
+                        helpers::SeparatedListFormatter::new(',', Doc::space()).format(
                             &selector_list.selectors,
                             &selector_list.comma_spans,
                             selector_list.span.start,
@@ -573,7 +573,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for RelativeSelector<'s> {
 impl<'a, 's: 'a> DocGen<'a, 's> for RelativeSelectorList<'s> {
     fn doc(&self, ctx: &Ctx<'a, 's>, state: &State) -> Doc<'s> {
         helpers::SeparatedListFormatter::new(
-            ",",
+            ',',
             if ctx.options.linebreak_in_pseudo_parens {
                 helpers::get_smart_linebreak(
                     self.span.start,
@@ -629,7 +629,7 @@ impl<'a, 's: 'a> DocGen<'a, 's> for SelectorList<'s> {
         } else {
             Doc::hard_line()
         };
-        helpers::SeparatedListFormatter::new(",", space_after_separator).format(
+        helpers::SeparatedListFormatter::new(',', space_after_separator).format(
             &self.selectors,
             &self.comma_spans,
             self.span.start,
