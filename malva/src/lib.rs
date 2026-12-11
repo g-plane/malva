@@ -8,8 +8,10 @@ mod helpers;
 mod line_bounds;
 mod state;
 
-use crate::{config::FormatOptions, ctx::Ctx, doc_gen::DocGen, state::State};
-pub use crate::{error::Error, line_bounds::LineBounds};
+pub use crate::error::Error;
+use crate::{
+    config::FormatOptions, ctx::Ctx, doc_gen::DocGen, line_bounds::LineBounds, state::State,
+};
 pub use raffia::Syntax;
 use raffia::{ParserBuilder, ParserOptions, ast::Stylesheet};
 use std::path::Path;
